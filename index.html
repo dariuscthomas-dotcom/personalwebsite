@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Darius Thomas — Books, Film & Writing</title>
+  <style>
+    :root {
+      --bg: #0d1015;
+      --surface: #161b24;
+      --surface-hover: #1e2532;
+      --border: #283040;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --gold: #f59e0b;
+      --purple: #8b5cf6;
+      --green: #10b981;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 16px 16px 72px;
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    .top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 10px 14px;
+      margin-bottom: 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .nav-brand { font-weight: 800; font-size: 0.92rem; color: var(--text); text-decoration: none; }
+    .nav-links { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+    .nav-links a:hover, .nav-links a.active { color: #93c5fd; }
+
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .hero h1 { font-size: 1.7rem; letter-spacing: -0.02em; margin-bottom: 6px; }
+    .hero p { color: var(--muted); font-size: 0.92rem; max-width: 620px; line-height: 1.5; }
+    .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    .btn {
+      padding: 9px 15px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--surface-hover); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-hover); }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .pillar-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .pillar-card:hover { border-color: #3b465c; transform: translateY(-2px); }
+    .pillar-eyebrow {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--gold);
+    }
+    .pillar-title { font-size: 1.05rem; font-weight: 700; margin-top: 3px; }
+    .pillar-sub { font-size: 0.82rem; color: var(--muted); line-height: 1.4; }
+    .pillar-link { font-size: 0.8rem; font-weight: 600; color: #93c5fd; }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    @media (max-width: 820px) { .two-col { grid-template-columns: 1fr; } }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 15px;
+    }
+    .panel-title {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--gold);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .item-stack { display: flex; flex-direction: column; gap: 8px; }
+    .mini-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+    .mini-title { font-weight: 700; font-size: 0.9rem; }
+    .mini-sub { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+    .quote-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--purple);
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 0.86rem;
+      line-height: 1.55;
+      color: #e2e8f0;
+    }
+  </style>
+</head>
+<body>
+  <nav class="top-nav">
+    <a class="nav-brand" href="/">Darius Vault</a>
+    <div class="nav-links">
+      <a class="active" href="/">Home</a>
+      <a href="/books/">Books</a>
+      <a href="/media/">Media</a>
+      <a href="https://substack.com/@dsallupinyaarea?utm_source=share&utm_medium=android&r=7nic6" target="_blank" rel="noopener">Substack</a>
+      <a href="https://youtube.com/@outthetrunkpod?si=TfHYCWmU1QCwSkRn" target="_blank" rel="noopener">Out The Trunk Pod</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div>
+      <h1>Darius Media &amp; Reading Hub</h1>
+      <p>Personal library, movie and TV archive, reading highlights, essays on Substack, and episodes from Out The Trunk Pod.</p>
+    </div>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="/books/">Explore Books</a>
+      <a class="btn" href="/media/">Explore Media</a>
+    </div>
+  </section>
+
+  <section class="pillars-grid">
+    <a class="pillar-card" href="/books/">
+      <div>
+        <div class="pillar-eyebrow">Library &amp; Highlights</div>
+        <div class="pillar-title">Book Collection</div>
+        <div class="pillar-sub" id="home-book-stat">Books, reading list, and saved highlights.</div>
+      </div>
+      <div class="pillar-link">Open Book Collection &rarr;</div>
+    </a>
+
+    <a class="pillar-card" href="/media/">
+      <div>
+        <div class="pillar-eyebrow">Film &amp; Series</div>
+        <div class="pillar-title">Media Collection</div>
+        <div class="pillar-sub" id="home-media-stat">Movies, TV shows, favorites, and watch queue.</div>
+      </div>
+      <div class="pillar-link">Open Media Collection &rarr;</div>
+    </a>
+
+    <a class="pillar-card" href="https://substack.com/@dsallupinyaarea?utm_source=share&utm_medium=android&r=7nic6" target="_blank" rel="noopener">
+      <div>
+        <div class="pillar-eyebrow">Essays &amp; Notes</div>
+        <div class="pillar-title">Substack</div>
+        <div class="pillar-sub">Long-form thoughts, commentary, and notes from @dsallupinyaarea.</div>
+      </div>
+      <div class="pillar-link">Read on Substack &rarr;</div>
+    </a>
+
+    <a class="pillar-card" href="https://youtube.com/@outthetrunkpod?si=TfHYCWmU1QCwSkRn" target="_blank" rel="noopener">
+      <div>
+        <div class="pillar-eyebrow">Podcast</div>
+        <div class="pillar-title">Out The Trunk Pod</div>
+        <div class="pillar-sub">Episodes, reviews, and conversations on YouTube (@outthetrunkpod).</div>
+      </div>
+      <div class="pillar-link">Watch on YouTube &rarr;</div>
+    </a>
+  </section>
+
+  <section class="two-col">
+    <div class="panel">
+      <div class="panel-title">
+        <span>Currently Reading</span>
+        <a href="/books/" style="color:#93c5fd;text-decoration:none;text-transform:none;font-weight:600;">All Books</a>
+      </div>
+      <div class="item-stack" id="home-reading"></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">
+        <span>Highlight Spotlight</span>
+        <button class="btn" id="home-shuffle-quote" style="padding:4px 9px;font-size:0.74rem;">Next Quote</button>
+      </div>
+      <div class="quote-box" id="home-quote">Loading highlight...</div>
+    </div>
+  </section>
+
+  <script>
+    const ACTIVE_KEYS = ["the invention of medicine", "the second world war", "hell is a very small place"];
+    let quotesList = [];
+    let quoteIdx = 0;
+
+    function renderQuote() {
+      const box = document.getElementById("home-quote");
+      if (!quotesList.length) {
+        box.textContent = "Open the Book Collection to browse saved highlights.";
+        return;
+      }
+      const q = quotesList[quoteIdx % quotesList.length];
+      box.innerHTML = `<div>"${q.text}"</div><div class="mini-sub" style="margin-top:8px;"><strong>${q.title}</strong> — ${q.author}</div>`;
+    }
+
+    async function loadHomeFeeds() {
+      try {
+        const bRes = await fetch("/books/catalog.json?t=" + Date.now());
+        if (bRes.ok) {
+          const bData = await bRes.json();
+          const books = bData.books || [];
+          const hlTotal = books.reduce((s, b) => s + ((b.highlights || []).length), 0);
+          document.getElementById("home-book-stat").textContent =
+            `${books.length} books • ${hlTotal.toLocaleString()} saved highlights`;
+
+          const active = books.filter(b =>
+            b.status === "Currently Reading" || ACTIVE_KEYS.some(k => String(b.title || "").toLowerCase().includes(k))
+          );
+          document.getElementById("home-reading").innerHTML = active.length
+            ? active.map(b => `
+                <div class="mini-card">
+                  <div class="mini-title">${b.title}</div>
+                  <div class="mini-sub">${b.author}${b.pages ? ` • ${b.pages} pp.` : ""}</div>
+                </div>
+              `).join("")
+            : `<div class="mini-sub">No active books listed.</div>`;
+
+          quotesList = [];
+          books.forEach(b => {
+            (b.highlights || []).forEach(txt => quotesList.push({ text: txt, title: b.title, author: b.author }));
+          });
+          renderQuote();
+        }
+      } catch (e) {}
+
+      try {
+        const mRes = await fetch("/media/catalog.json?t=" + Date.now());
+        if (mRes.ok) {
+          const mData = await mRes.json();
+          const items = mData.items || [];
+          const movies = items.filter(i => i.type === "Movie").length;
+          const tv = items.filter(i => i.type === "TV Show").length;
+          document.getElementById("home-media-stat").textContent =
+            `${items.length} titles • ${movies} movies & ${tv} TV shows`;
+        }
+      } catch (e) {}
+    }
+
+    document.getElementById("home-shuffle-quote").addEventListener("click", () => {
+      quoteIdx += 1;
+      renderQuote();
+    });
+
+    loadHomeFeeds();
+  </script>
+</body>
+</html>

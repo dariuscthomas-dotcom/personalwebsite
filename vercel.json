@@ -1,0 +1,20 @@
+{
+  "rewrites": [
+    {
+      "source": "/books",
+      "destination": "https://bookcollectionproject.vercel.app/"
+    },
+    {
+      "source": "/books/:path*",
+      "destination": "https://bookcollectionproject.vercel.app/:path*"
+    },
+    {
+      "source": "/media",
+      "destination": "https://movietvproject.vercel.app/"
+    },
+    {
+      "source": "/media/:path*",
+      "destination": "https://movietvproject.vercel.app/:path*"
+    }
+  ]
+}

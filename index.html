@@ -160,11 +160,11 @@
 </head>
 <body>
   <nav class="top-nav">
-    <a class="nav-brand" href="/">Darius Vault</a>
+    <a class="nav-brand" href="https://personalwebsite-cyan-eta.vercel.app">Darius Vault</a>
     <div class="nav-links">
-      <a class="active" href="/">Home</a>
-      <a href="/books/">Books</a>
-      <a href="/media/">Media</a>
+      <a class="active" href="https://personalwebsite-cyan-eta.vercel.app">Home</a>
+      <a href="https://bookcollectionproject.vercel.app">Books</a>
+      <a href="https://movietvproject.vercel.app">Media</a>
       <a href="https://substack.com/@dsallupinyaarea?utm_source=share&utm_medium=android&r=7nic6" target="_blank" rel="noopener">Substack</a>
       <a href="https://youtube.com/@outthetrunkpod?si=TfHYCWmU1QCwSkRn" target="_blank" rel="noopener">Out The Trunk Pod</a>
     </div>
@@ -176,13 +176,13 @@
       <p>Personal library, movie and TV archive, reading highlights, essays on Substack, and episodes from Out The Trunk Pod.</p>
     </div>
     <div class="hero-actions">
-      <a class="btn btn-primary" href="/books/">Explore Books</a>
-      <a class="btn" href="/media/">Explore Media</a>
+      <a class="btn btn-primary" href="https://bookcollectionproject.vercel.app">Explore Books</a>
+      <a class="btn" href="https://movietvproject.vercel.app">Explore Media</a>
     </div>
   </section>
 
   <section class="pillars-grid">
-    <a class="pillar-card" href="/books/">
+    <a class="pillar-card" href="https://bookcollectionproject.vercel.app">
       <div>
         <div class="pillar-eyebrow">Library &amp; Highlights</div>
         <div class="pillar-title">Book Collection</div>
@@ -191,7 +191,7 @@
       <div class="pillar-link">Open Book Collection &rarr;</div>
     </a>
 
-    <a class="pillar-card" href="/media/">
+    <a class="pillar-card" href="https://movietvproject.vercel.app">
       <div>
         <div class="pillar-eyebrow">Film &amp; Series</div>
         <div class="pillar-title">Media Collection</div>
@@ -223,7 +223,7 @@
     <div class="panel">
       <div class="panel-title">
         <span>Currently Reading</span>
-        <a href="/books/" style="color:#93c5fd;text-decoration:none;text-transform:none;font-weight:600;">All Books</a>
+        <a href="https://bookcollectionproject.vercel.app" style="color:#93c5fd;text-decoration:none;text-transform:none;font-weight:600;">All Books</a>
       </div>
       <div class="item-stack" id="home-reading"></div>
     </div>
@@ -254,7 +254,7 @@
 
     async function loadHomeFeeds() {
       try {
-        const bRes = await fetch("/books/catalog.json?t=" + Date.now());
+        const bRes = await fetch("https://bookcollectionproject.vercel.app/catalog.json?t=" + Date.now());
         if (bRes.ok) {
           const bData = await bRes.json();
           const books = bData.books || [];
@@ -283,7 +283,7 @@
       } catch (e) {}
 
       try {
-        const mRes = await fetch("/media/catalog.json?t=" + Date.now());
+        const mRes = await fetch("https://movietvproject.vercel.app/catalog.json?t=" + Date.now());
         if (mRes.ok) {
           const mData = await mRes.json();
           const items = mData.items || [];
